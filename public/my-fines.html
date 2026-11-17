@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fines | ReadWell</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #204638;
+            --button: #246451;
+            --hover: #1B4F40;
+            --background: #FAF9F6;
+            --white: #FFFFFF;
+            --text: #202923;
+            --muted: #777F79;
+            --border: #E8E7DF;
+            --success: #218838;
+            --error: #C0392B;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Green Header */
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #DCE8E1;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* White Navigation Bar */
+        .secondary-nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+        }
+
+        .secondary-nav-inner {
+            max-width: 1250px;
+            width: 92%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            min-height: 52px;
+        }
+
+        .secondary-nav-inner a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 52px;
+            color: #59615C;
+            font-size: 14px;
+            border-bottom: 3px solid transparent;
+            padding-top: 3px;
+            white-space: nowrap;
+        }
+
+        .secondary-nav-inner a:hover {
+            color: var(--primary);
+        }
+
+        .secondary-nav-inner a.active {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom-color: var(--button);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1250px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--button);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+        }
+
+        /* Notice */
+        .notice {
+            display: none;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .notice.error {
+            display: block;
+            background: #FCE8E6;
+            color: var(--error);
+            border: 1px solid #F3C5C1;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .summary-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h2 {
+            color: var(--primary);
+            font-size: 29px;
+        }
+
+        .summary-card.unpaid h2 {
+            color: var(--error);
+        }
+
+        .summary-card.paid h2 {
+            color: var(--success);
+        }
+
+        .summary-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Fines Table */
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .filters {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 190px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--button);
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: var(--button);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--hover);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: #F5F6F2;
+            color: var(--primary);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #FCFCFA;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .amount {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status.paid {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .status.unpaid {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .type {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #EAF0EB;
+            color: var(--primary);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+        }
+
+        .table-footer {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .info-card {
+            padding: 18px 22px;
+            background: #EEF3EF;
+            border: 1px solid #DCE8DE;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .info-card p {
+            color: #59615C;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .secondary-nav-inner {
+                gap: 22px;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 14px 4%;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .secondary-nav-inner {
+                gap: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-card h2 {
+                font-size: 23px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .filters {
+                padding: 15px;
+            }
+
+            .filters input,
+            .filters select,
+            .filters button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Green Header -->
+    <header class="navbar">
+        <a href="/member-dashboard.html" class="brand">
+            <div class="logo">R</div>
+
+            <div>
+                <h2>ReadWell</h2>
+                <p>Discover more. Read more.</p>
+            </div>
+        </a>
+
+        <div class="header-right">
+            <span>Member Portal</span>
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- White Navigation Bar -->
+    <nav class="secondary-nav">
+        <div class="secondary-nav-inner">
+            <a href="/member-dashboard.html">Dashboard</a>
+            <a href="/browse-books.html">Browse Books</a>
+            <a href="/my-loans.html">My Loans</a>
+            <a href="/my-holds.html">My Holds</a>
+            <a href="/my-fines.html" class="active">My Fines</a>
+            <a href="/my-payments.html">My Payments</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div class="eyebrow">ACCOUNT & CHARGES</div>
+            <h1>My Fines</h1>
+            <p>Review your library charges and check your outstanding balance.</p>
+        </section>
+
+        <div id="finesNotice" class="notice" role="alert"></div>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <p>Total Charges</p>
+                <h2 id="totalCharges">₹0.00</h2>
+                <div class="summary-note">All recorded fines</div>
+            </article>
+
+            <article class="summary-card unpaid">
+                <p>Unpaid Charges</p>
+                <h2 id="unpaidCharges">₹0.00</h2>
+                <div class="summary-note">Amount remaining to pay</div>
+            </article>
+
+            <article class="summary-card paid">
+                <p>Paid Charges</p>
+                <h2 id="paidCharges">₹0.00</h2>
+                <div class="summary-note">Successfully paid fines</div>
+            </article>
+
+            <article class="summary-card">
+                <p>Total Fine Records</p>
+                <h2 id="totalFineRecords">0</h2>
+                <div class="summary-note">Recorded charge entries</div>
+            </article>
+
+        </section>
+
+        <section class="info-card">
+            <h3>Understanding your charges</h3>
+            <p>
+                Overdue charges apply when a book is returned after its due date.
+                Replacement charges may apply when a borrowed copy is reported lost.
+                Contact your librarian if you believe a charge is incorrect.
+            </p>
+        </section>
+
+        <!-- Fine Records -->
+        <section class="section-card">
+
+            <div class="section-header">
+                <h2>Fine Details</h2>
+                <p>View your overdue and replacement charges.</p>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="fineSearch"
+                    placeholder="Search by book title..."
+                    aria-label="Search fines by book title"
+                >
+
+                <select id="fineStatusFilter" aria-label="Filter fines by payment status">
+                    <option value="ALL">All Charges</option>
+                    <option value="UNPAID">Unpaid</option>
+                    <option value="PAID">Paid</option>
+                </select>
+
+                <button type="button" class="btn" id="resetFineFilters">
+                    Reset Filters
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Charge Type</th>
+                            <th>Charge Date</th>
+                            <th>Amount</th>
+                            <th>Payment Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="finesTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading fine records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer" id="fineRecordCount">
+                0 fine records
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ReadWell Library Management System.</p>
+        <p>Discover more. Read more.</p>
+    </footer>
+
+    <script src="/my-fines.js"></script>
+
+</body>
+</html>

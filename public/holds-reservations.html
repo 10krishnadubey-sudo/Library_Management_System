@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holds & Reservations | ReadWell</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FAF9F6;
+            color: #202923;
+        }
+
+        .page-header {
+            background: #204638;
+            color: white;
+            padding: 22px 6%;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .page-header p {
+            margin: 7px 0 0;
+            color: #DCE9E1;
+            font-size: 14px;
+        }
+
+        .page-container {
+            width: 92%;
+            max-width: 1300px;
+            margin: 35px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #246451;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 1px solid #E8E7DF;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(32, 70, 56, 0.05);
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            color: #204638;
+            font-size: 23px;
+        }
+
+        .panel-description {
+            margin: 0 0 24px;
+            color: #777F79;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hold-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #35443B;
+        }
+
+        .form-group select {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border: 1px solid #D9DDD6;
+            border-radius: 7px;
+            background: white;
+            color: #35443B;
+            font-size: 14px;
+        }
+
+        .form-group select:focus {
+            outline: 2px solid #B8D2C3;
+            border-color: #246451;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .primary-button {
+            display: inline-block;
+            width: fit-content;
+            padding: 12px 20px;
+            background: #246451;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-button:hover {
+            background: #1B4F40;
+        }
+
+        .primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .rules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .rule-card {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px;
+            background: #F3F2EB;
+            border: 1px solid #E8E7DF;
+            border-radius: 8px;
+        }
+
+        .rule-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #204638;
+            font-size: 15px;
+        }
+
+        .rule-card span {
+            color: #777F79;
+            font-size: 13px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 5px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .hold-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .hold-table thead {
+            background: #F3F2EB;
+        }
+
+        .hold-table th {
+            padding: 15px 13px;
+            color: #204638;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #E8E7DF;
+        }
+
+        .hold-table td {
+            padding: 14px 13px;
+            color: #4D5851;
+            border-bottom: 1px solid #EEEDE7;
+        }
+
+        .hold-table tbody tr:hover {
+            background: #FAF9F6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-waiting {
+            background: #FFF3D6;
+            color: #8A5B00;
+        }
+
+        .status-ready {
+            background: #E1F3E8;
+            color: #246451;
+        }
+
+        .status-expired {
+            background: #FCE8E8;
+            color: #B42318;
+        }
+
+        .status-fulfilled {
+            background: #E8F0FA;
+            color: #245B8A;
+        }
+
+        .status-cancelled {
+            background: #EEEEEE;
+            color: #666666;
+        }
+
+        .action-button {
+            padding: 8px 12px;
+            background: #246451;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .action-button:hover {
+            background: #1B4F40;
+        }
+
+        .cancel-button {
+            background: #B42318;
+        }
+
+        .cancel-button:hover {
+            background: #8F1D14;
+        }
+
+        .status-message {
+            margin-top: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 700px) {
+            .page-header {
+                padding: 20px 5%;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .page-container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .hold-form {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .rules {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <div class="header-content">
+            <h1>ReadWell</h1>
+            <p>Holds & Reservations Management</p>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <a href="librarian-dashboard.html" class="back-link">
+            ← Back to Librarian Dashboard
+        </a>
+
+        <!-- CREATE HOLD -->
+        <section class="panel">
+            <h2>Create a Hold</h2>
+
+            <p class="panel-description">
+                Reserve a book for an approved member when all physical
+                copies are unavailable.
+            </p>
+
+            <form id="holdForm" class="hold-form">
+
+                <div class="form-group">
+                    <label for="memberSelect">Select Member *</label>
+
+                    <select id="memberSelect" required>
+                        <option value="">Select a member</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookSelect">Select Unavailable Book *</label>
+
+                    <select id="bookSelect" required>
+                        <option value="">Select a book</option>
+                    </select>
+                </div>
+
+                <div class="full-width">
+                    <button type="submit" class="primary-button">
+                        Create Hold
+                    </button>
+
+                    <p id="holdMessage" class="status-message"></p>
+                </div>
+
+            </form>
+
+            <div class="rules">
+                <div class="rule-card">
+                    <strong>First Come, First Served</strong>
+                    <span>Reservations are processed in request order.</span>
+                </div>
+
+                <div class="rule-card">
+                    <strong>48-Hour Collection</strong>
+                    <span>Members have 48 hours to collect allocated books.</span>
+                </div>
+
+                <div class="rule-card">
+                    <strong>Unavailable Books Only</strong>
+                    <span>Holds can be placed only when no copy is available.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOLD RECORDS -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Hold Records</h2>
+
+                    <p class="panel-description">
+                        View waiting, ready, fulfilled, cancelled and expired holds.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshHolds"
+                    class="primary-button">
+                    Refresh Holds
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="hold-table">
+                    <thead>
+                        <tr>
+                            <th>Hold ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                            <th>Allocated Copy</th>
+                            <th>Collection Deadline</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="holdsTableBody">
+                        <tr>
+                            <td colspan="8">
+                                Hold records will appear here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="tableMessage" class="status-message"></p>
+
+        </section>
+
+    </main>
+<script src="holds-reservations.js"></script>
+</body>
+</html>

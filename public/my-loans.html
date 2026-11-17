@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Loans | ReadWell</title>
+
+    <style>
+        :root {
+            --primary: #204638;
+            --button: #246451;
+            --button-hover: #1B4F40;
+            --background: #FAF9F6;
+            --surface: #FFFFFF;
+            --text: #202923;
+            --muted: #777F79;
+            --border: #E8E7DF;
+            --success: #218838;
+            --danger: #C0392B;
+            --warning: #A66B00;
+            --shadow: 0 5px 20px rgba(32, 70, 56, 0.045);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* Header */
+
+        .top-header {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-inner {
+            max-width: 1440px;
+            min-height: 82px;
+            margin: auto;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-tagline {
+            font-size: 12px;
+            color: #D2E0D7;
+            margin-top: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .portal-label {
+            font-size: 13px;
+            color: #D2E0D7;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            background: transparent;
+            color: white;
+            border-radius: 8px;
+            padding: 9px 17px;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Navigation */
+
+        .main-nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1440px;
+            margin: auto;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            padding: 17px 0;
+            white-space: nowrap;
+            font-size: 14px;
+            color: #58635C;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            font-weight: 700;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--button);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Main content */
+
+        .page-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 34px 5% 60px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-current {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--button);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        h1 {
+            font-size: clamp(27px, 3vw, 35px);
+            line-height: 1.25;
+            color: var(--primary);
+            letter-spacing: -0.7px;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 9px;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            border-radius: 8px;
+            background: var(--button);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 12px 18px;
+            transition: background 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover {
+            background: var(--button-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Summary cards */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(32, 70, 56, 0.08);
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .summary-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: #EDF4EF;
+            color: var(--primary);
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .summary-number {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 14px;
+            color: var(--primary);
+        }
+
+        .summary-foot {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .summary-card.overdue .summary-number {
+            color: var(--danger);
+        }
+
+        /* General panels */
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 24px 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 19px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .panel-subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .record-count {
+            font-size: 12px;
+            color: var(--muted);
+            background: #F2F4F0;
+            padding: 7px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* Search and filters */
+
+        .filter-area {
+            padding: 21px 25px;
+            display: grid;
+            grid-template-columns: minmax(200px, 1fr) 190px 145px;
+            gap: 14px;
+            align-items: end;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #46544A;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 43px;
+            border: 1px solid #DADFD8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            font-size: 13px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--button);
+            box-shadow: 0 0 0 3px rgba(36, 100, 81, 0.1);
+        }
+
+        .secondary-btn {
+            min-height: 43px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--primary);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .secondary-btn:hover {
+            background: #F2F5F1;
+            border-color: #CCD7CE;
+        }
+
+        /* Tables */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #F4F4EF;
+        }
+
+        th {
+            color: #435148;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 15px 19px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 19px;
+            border-bottom: 1px solid #F0F0EA;
+            font-size: 13px;
+            color: #4D5951;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #FCFCF9;
+        }
+
+        .book-title {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 160px;
+        }
+
+        .book-author {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .date-cell {
+            white-space: nowrap;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 6px;
+            padding: 6px 9px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-active {
+            background: #E7F4EA;
+            color: #218838;
+        }
+
+        .status-overdue {
+            background: #FCE8E6;
+            color: #C0392B;
+        }
+
+        .status-returned {
+            background: #EAF0FA;
+            color: #315D99;
+        }
+
+        .status-lost {
+            background: #FCE8E6;
+            color: #A93226;
+        }
+
+        .charge-value {
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .charge-overdue {
+            color: var(--danger);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 38px 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        /* Notices */
+
+        .notice {
+            display: none;
+            margin-bottom: 22px;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .notice.error {
+            display: block;
+            background: #FCE8E6;
+            color: #A93226;
+            border: 1px solid #F5C6C2;
+        }
+
+        .notice.success {
+            display: block;
+            background: #E8F5E9;
+            color: #216E39;
+            border: 1px solid #C7E6CC;
+        }
+
+        /* Footer */
+
+        .site-footer {
+            text-align: center;
+            padding: 25px 5%;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            background: white;
+            font-size: 12px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 1050px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filter-area {
+                grid-template-columns: minmax(180px, 1fr) 180px;
+            }
+
+            .filter-area .reset-filter {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-inner {
+                padding: 13px 5%;
+                min-height: 72px;
+            }
+
+            .brand-mark {
+                width: 39px;
+                height: 39px;
+                font-size: 22px;
+            }
+
+            .brand-name {
+                font-size: 20px;
+            }
+
+            .brand-tagline {
+                font-size: 10px;
+            }
+
+            .header-actions {
+                gap: 9px;
+            }
+
+            .portal-label {
+                display: none;
+            }
+
+            .logout-btn {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .nav-inner {
+                gap: 23px;
+            }
+
+            .nav-link {
+                padding: 14px 0;
+                font-size: 13px;
+            }
+
+            .page-container {
+                padding: 25px 5% 40px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 22px;
+            }
+
+            .page-heading .primary-btn {
+                width: 100%;
+            }
+
+            .summary-grid {
+                gap: 12px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-label {
+                font-size: 12px;
+            }
+
+            .summary-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .summary-number {
+                font-size: 26px;
+            }
+
+            .summary-foot {
+                font-size: 11px;
+            }
+
+            .panel-header {
+                padding: 19px 16px;
+                align-items: flex-start;
+            }
+
+            .panel-title {
+                font-size: 17px;
+            }
+
+            .filter-area {
+                padding: 17px 16px;
+                grid-template-columns: 1fr;
+            }
+
+            .filter-area .reset-filter {
+                grid-column: auto;
+            }
+
+            .secondary-btn {
+                width: 100%;
+            }
+
+            th,
+            td {
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 370px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <div class="header-inner">
+
+            <a href="/member-dashboard.html" class="brand">
+                <div class="brand-mark">R</div>
+
+                <div>
+                    <div class="brand-name">ReadWell</div>
+                    <div class="brand-tagline">Discover more. Read more.</div>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <span class="portal-label">Member Portal</span>
+
+                <button
+                    type="button"
+                    class="logout-btn"
+                    id="logoutBtn"
+                >
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Navigation -->
+    <nav class="main-nav" aria-label="Member navigation">
+        <div class="nav-inner">
+
+            <a href="/member-dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="/browse-books.html" class="nav-link">
+                Browse Books
+            </a>
+
+            <a href="/my-loans.html" class="nav-link active"
+               aria-current="page">
+                My Loans
+            </a>
+
+            <a href="/my-holds.html" class="nav-link">
+                My Holds
+            </a>
+
+            <a href="/my-fines.html" class="nav-link">
+                My Fines
+            </a>
+
+            <a href="/my-payments.html" class="nav-link">
+                My Payments
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Main content -->
+    <main class="page-container">
+
+        <div class="breadcrumb">
+            <a href="/member-dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span class="breadcrumb-current">My Loans</span>
+        </div>
+
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <div>
+                <div class="eyebrow">Your reading activity</div>
+
+                <h1>My Loans</h1>
+
+                <p class="page-description">
+                    Keep track of your borrowed books, due dates and
+                    previous borrowing activity.
+                </p>
+            </div>
+
+            <a href="/browse-books.html" class="primary-btn">
+                Explore Books <span aria-hidden="true">→</span>
+            </a>
+        </section>
+
+
+        <!-- Error/success notifications -->
+        <div
+            id="loansNotice"
+            class="notice"
+            role="alert"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- Summary cards -->
+        <section class="summary-grid" aria-label="Loan summary">
+
+            <article class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Currently Borrowed</span>
+                    <span class="summary-icon" aria-hidden="true">📚</span>
+                </div>
+
+                <div class="summary-number" id="activeLoansCount">—</div>
+
+                <p class="summary-foot">Books currently issued to you</p>
+            </article>
+
+
+            <article class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Due Soon</span>
+                    <span class="summary-icon" aria-hidden="true">📅</span>
+                </div>
+
+                <div class="summary-number" id="dueSoonCount">—</div>
+
+                <p class="summary-foot">Due today or within 3 days</p>
+            </article>
+
+
+            <article class="summary-card overdue">
+                <div class="summary-top">
+                    <span class="summary-label">Overdue Books</span>
+                    <span class="summary-icon" aria-hidden="true">⚠️</span>
+                </div>
+
+                <div class="summary-number" id="overdueCount">—</div>
+
+                <p class="summary-foot">Books past their due dates</p>
+            </article>
+
+
+            <article class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Total Returned</span>
+                    <span class="summary-icon" aria-hidden="true">✓</span>
+                </div>
+
+                <div class="summary-number" id="returnedCount">—</div>
+
+                <p class="summary-foot">Completed borrowing records</p>
+            </article>
+
+        </section>
+
+
+        <!-- Current loans -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Currently Borrowed</h2>
+
+                    <p class="panel-subtitle">
+                        Monitor your active loans and return deadlines.
+                    </p>
+                </div>
+
+                <span class="record-count" id="activeRecordCount">
+                    Loading...
+                </span>
+            </div>
+
+
+            <!-- Search and filters -->
+            <div class="filter-area">
+
+                <div class="form-group">
+                    <label for="activeSearch">Search books</label>
+
+                    <input
+                        type="search"
+                        id="activeSearch"
+                        class="form-control"
+                        placeholder="Search by title or author..."
+                        autocomplete="off"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="activeStatusFilter">Loan status</label>
+
+                    <select id="activeStatusFilter" class="form-control">
+                        <option value="ALL">All Active Loans</option>
+                        <option value="ACTIVE">Not Yet Due</option>
+                        <option value="OVERDUE">Overdue</option>
+                    </select>
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-btn reset-filter"
+                    id="resetActiveFilters"
+                >
+                    Reset Filters
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Book Details</th>
+                            <th scope="col">Issue Date</th>
+                            <th scope="col">Due Date</th>
+                            <th scope="col">Overdue Charge</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activeLoansBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading your active loans...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Loan history -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Borrowing History</h2>
+
+                    <p class="panel-subtitle">
+                        Review your previous loans and returned books.
+                    </p>
+                </div>
+
+                <span class="record-count" id="historyRecordCount">
+                    Loading...
+                </span>
+            </div>
+
+
+            <div class="filter-area">
+
+                <div class="form-group">
+                    <label for="historySearch">Search history</label>
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        class="form-control"
+                        placeholder="Search by title or author..."
+                        autocomplete="off"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="historyStatusFilter">Record status</label>
+
+                    <select id="historyStatusFilter" class="form-control">
+                        <option value="ALL">All Records</option>
+                        <option value="RETURNED">Returned</option>
+                        <option value="LOST">Lost</option>
+                    </select>
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-btn reset-filter"
+                    id="resetHistoryFilters"
+                >
+                    Reset Filters
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Book Details</th>
+                            <th scope="col">Issue Date</th>
+                            <th scope="col">Due Date</th>
+                            <th scope="col">Return Date</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="loanHistoryBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading your borrowing history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        © 2026 ReadWell Library Management System. All rights reserved.
+    </footer>
+
+
+    <!-- JavaScript will be connected in the next step -->
+    <script src="/my-loans.js"></script>
+
+</body>
+</html>

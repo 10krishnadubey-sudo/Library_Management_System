@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Books | ReadWell</title>
+
+    <style>
+        :root {
+            --primary: #204638;
+            --button: #246451;
+            --hover: #1B4F40;
+            --background: #FAF9F6;
+            --white: #FFFFFF;
+            --text: #202923;
+            --muted: #777F79;
+            --border: #E8E7DF;
+            --success: #218838;
+            --danger: #C0392B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .brand-tagline {
+            font-size: 12px;
+            color: #D9E7DE;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .portal-label {
+            font-size: 14px;
+            color: #E4EEE8;
+        }
+
+        .logout-btn {
+            padding: 9px 17px;
+            border: 1px solid #D9E7DE;
+            border-radius: 7px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        .navigation {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+        }
+
+        .navigation a {
+            padding: 16px 0;
+            color: #626B65;
+            font-size: 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            color: var(--primary);
+            border-bottom-color: var(--button);
+        }
+
+        /* Main */
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 34px 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 27px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Catalogue Summary */
+        .catalogue-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .summary-card {
+            padding: 21px 24px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(32, 70, 56, 0.03);
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .summary-value {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Search and Filters */
+        .filter-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 27px;
+        }
+
+        .filter-heading {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 17px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #58645C;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+            padding: 10px 13px;
+            border: 1px solid #DADDD5;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--button);
+            box-shadow: 0 0 0 3px rgba(36, 100, 81, 0.1);
+        }
+
+        .reset-btn {
+            height: 45px;
+            padding: 0 19px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #F1F5F0;
+        }
+
+        /* Results Heading */
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 19px;
+        }
+
+        .results-heading h2 {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .results-count {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Book Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .book-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 3px 12px rgba(32, 70, 56, 0.035);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(32, 70, 56, 0.08);
+        }
+
+        .book-cover {
+            height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EDF3ED;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .book-cover-symbol {
+            width: 76px;
+            height: 96px;
+            background: var(--primary);
+            border-radius: 5px 9px 9px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 5px 5px 0 #C5D5C8;
+            position: relative;
+        }
+
+        .book-cover-symbol::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 9px;
+            width: 2px;
+            background: rgba(255,255,255,0.35);
+        }
+
+        .book-content {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .book-category {
+            display: inline-block;
+            align-self: flex-start;
+            background: #EDF4EF;
+            color: var(--primary);
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .book-title {
+            color: var(--primary);
+            font-size: 17px;
+            line-height: 1.45;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .book-author {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .book-meta {
+            color: #626B65;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .book-availability {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #EEEDE7;
+            margin-top: 13px;
+            padding-top: 14px;
+            font-size: 12px;
+        }
+
+        .availability-badge {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #E8F5E9;
+            color: #218838;
+        }
+
+        .unavailable {
+            background: #FCE8E6;
+            color: #C0392B;
+        }
+
+        .book-action {
+            width: 100%;
+            margin-top: 17px;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 7px;
+            background: var(--button);
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .book-action:hover {
+            background: var(--hover);
+        }
+
+        .book-action:disabled {
+            background: #E4E7E2;
+            color: #737A74;
+            cursor: not-allowed;
+        }
+
+        /* States */
+        .state-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--muted);
+            grid-column: 1 / -1;
+        }
+
+        .state-box h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .state-box p {
+            font-size: 13px;
+        }
+
+        .notice {
+            display: none;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .notice.error {
+            display: block;
+            background: #FCE8E6;
+            color: #8A2820;
+            border: 1px solid #F2C5C1;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 24px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .book-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .reset-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header {
+                padding: 15px 4%;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+                font-size: 23px;
+            }
+
+            .brand-name {
+                font-size: 21px;
+            }
+
+            .portal-label {
+                display: none;
+            }
+
+            .navigation {
+                padding: 0 4%;
+                gap: 22px;
+            }
+
+            .navigation a {
+                padding: 14px 0;
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 24px 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .catalogue-summary {
+                gap: 12px;
+            }
+
+            .summary-card {
+                padding: 16px;
+            }
+
+            .summary-value {
+                font-size: 24px;
+            }
+
+            .filter-panel {
+                padding: 18px;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-cover {
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+
+            <div>
+                <div class="brand-name">ReadWell</div>
+                <div class="brand-tagline">Discover more. Read more.</div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <span class="portal-label">Member Portal</span>
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav class="navigation">
+
+        <a href="/member-dashboard.html">Dashboard</a>
+
+        <a href="/browse-books.html" class="active">Browse Books</a>
+
+        <a href="/my-loans.html">My Loans</a>
+
+        <a href="/my-holds.html">My Holds</a>
+
+        <a href="/my-fines.html">My Fines</a>
+
+        <a href="/my-payments.html">My Payments</a>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>Explore the Collection</h1>
+
+            <p>
+                Find your next favourite book from the ReadWell library.
+            </p>
+        </section>
+
+
+        <!-- Catalogue Summary -->
+        <section class="catalogue-summary">
+
+            <article class="summary-card">
+                <p class="summary-label">Books in Catalogue</p>
+                <div class="summary-value" id="totalBooks">—</div>
+            </article>
+
+            <article class="summary-card">
+                <p class="summary-label">Available Copies</p>
+                <div class="summary-value" id="availableCopies">—</div>
+            </article>
+
+        </section>
+
+
+        <div id="catalogueNotice" class="notice" role="alert"></div>
+
+
+        <!-- Search and Filters -->
+        <section class="filter-panel">
+
+            <h2 class="filter-heading">Find a Book</h2>
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="searchInput">Search books</label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search by title or author..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryFilter">Book Category</label>
+
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <button type="button" id="resetFilters" class="reset-btn">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Catalogue Results -->
+        <section>
+
+            <div class="results-heading">
+
+                <h2>Library Collection</h2>
+
+                <span class="results-count" id="resultsCount">
+                    Loading books...
+                </span>
+
+            </div>
+
+            <div class="book-grid" id="bookGrid">
+
+                <div class="state-box">
+                    <h3>Loading books</h3>
+                    <p>Please wait while we load the library catalogue.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2026 ReadWell Library Management System. All rights reserved.
+    </footer>
+
+
+    <script src="/browse-books.js"></script>
+
+</body>
+</html>

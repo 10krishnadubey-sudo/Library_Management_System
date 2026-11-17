@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Member Dashboard | ReadWell</title>
+
+    <style>
+        :root {
+            --primary: #204638;
+            --button: #246451;
+            --hover: #1B4F40;
+            --background: #FAF9F6;
+            --white: #FFFFFF;
+            --text: #202923;
+            --muted: #777F79;
+            --border: #E8E7DF;
+            --success: #218838;
+            --danger: #C0392B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .brand-tagline {
+            font-size: 12px;
+            color: #D9E7DE;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .portal-label {
+            font-size: 14px;
+            color: #E4EEE8;
+        }
+
+        .logout-btn {
+            padding: 9px 17px;
+            border: 1px solid #D9E7DE;
+            border-radius: 7px;
+            color: white;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .logout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Navigation */
+        .navigation {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+        }
+
+        .navigation a {
+            padding: 16px 0;
+            color: #626B65;
+            font-size: 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            color: var(--primary);
+            border-bottom-color: var(--button);
+        }
+
+        /* Main Layout */
+        .main-container {
+            width: 100%;
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 34px 30px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 30px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(32, 70, 56, 0.04);
+        }
+
+        .welcome-text h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 7px;
+            line-height: 1.4;
+        }
+
+        .welcome-text p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 8px;
+            background: var(--button);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .browse-btn:hover {
+            background: var(--hover);
+        }
+
+        /* Section Heading */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h3 {
+            font-size: 19px;
+            color: var(--primary);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .view-all {
+            color: var(--button);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 19px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(32, 70, 56, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(32, 70, 56, 0.07);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .card-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #EDF4EF;
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .card-value {
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(32, 70, 56, 0.025);
+        }
+
+        /* Tables */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 580px;
+        }
+
+        thead {
+            background: #F5F6F2;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            color: #58645C;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #EEEDE7;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #FBFCF9;
+        }
+
+        .empty-message {
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Quick Actions */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .action-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 23px;
+            transition: 0.2s;
+        }
+
+        .action-card:hover {
+            border-color: #A7C2B3;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(32, 70, 56, 0.06);
+        }
+
+        .action-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EDF4EF;
+            color: var(--primary);
+            border-radius: 11px;
+            font-size: 21px;
+            margin-bottom: 16px;
+        }
+
+        .action-card h4 {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .action-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .action-link {
+            color: var(--button);
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        /* Error Message */
+        .notice {
+            display: none;
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .notice.error {
+            display: block;
+            color: #8A2820;
+            background: #FCE8E6;
+            border: 1px solid #F2C5C1;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            padding: 23px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 1050px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header {
+                padding: 15px 4%;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+                font-size: 23px;
+            }
+
+            .brand-name {
+                font-size: 21px;
+            }
+
+            .portal-label {
+                display: none;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .logout-btn {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .navigation {
+                padding: 0 4%;
+                gap: 22px;
+            }
+
+            .navigation a {
+                padding: 14px 0;
+                font-size: 13px;
+            }
+
+            .main-container {
+                padding: 23px 15px;
+            }
+
+            .welcome-banner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 23px 20px;
+            }
+
+            .welcome-text h2 {
+                font-size: 23px;
+            }
+
+            .summary-grid {
+                gap: 12px;
+            }
+
+            .summary-card {
+                padding: 16px;
+            }
+
+            .card-top {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+
+            .card-value {
+                font-size: 24px;
+            }
+
+            .card-label {
+                font-size: 12px;
+            }
+
+            .content-section {
+                padding: 18px 13px;
+            }
+
+            .section-heading h3 {
+                font-size: 16px;
+            }
+
+            .section-heading p {
+                font-size: 12px;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+
+            <div>
+                <div class="brand-name">ReadWell</div>
+                <div class="brand-tagline">Discover more. Read more.</div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <span class="portal-label">Member Portal</span>
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="navigation">
+
+        <a href="/member-dashboard.html" class="active">
+            Dashboard
+        </a>
+
+        <a href="/browse-books.html">
+            Browse Books
+        </a>
+
+        <a href="/my-loans.html">
+            My Loans
+        </a>
+
+        <a href="/my-holds.html">
+            My Holds
+        </a>
+
+        <a href="/my-fines.html">
+            My Fines
+        </a>
+
+        <a href="/my-payments.html">
+            My Payments
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-container">
+
+        <!-- Error notification -->
+        <div id="dashboardNotice" class="notice" role="alert"></div>
+
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-text">
+                <h2 id="welcomeHeading">Welcome to ReadWell!</h2>
+
+                <p>
+                    Your personal library space. Keep track of your reading,
+                    manage reservations, and explore your next favourite book.
+                </p>
+            </div>
+
+            <a href="/browse-books.html" class="browse-btn">
+                Explore Books &rarr;
+            </a>
+
+        </section>
+
+
+        <!-- Dashboard Summary -->
+
+        <section>
+
+            <div class="section-heading">
+                <div>
+                    <h3>Your Library Overview</h3>
+                    <p>A quick look at your library activity.</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+
+                    <div class="card-top">
+                        <span class="card-label">Books Borrowed</span>
+                        <span class="card-icon" aria-hidden="true">&#128218;</span>
+                    </div>
+
+                    <div class="card-value" id="booksBorrowed">—</div>
+
+                    <p class="card-description">
+                        Currently issued to you
+                    </p>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="card-top">
+                        <span class="card-label">Upcoming Due Dates</span>
+                        <span class="card-icon" aria-hidden="true">&#128197;</span>
+                    </div>
+
+                    <div class="card-value" id="upcomingDue">—</div>
+
+                    <p class="card-description">
+                        Due today or within 3 days
+                    </p>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="card-top">
+                        <span class="card-label">Active Reservations</span>
+                        <span class="card-icon" aria-hidden="true">&#128203;</span>
+                    </div>
+
+                    <div class="card-value" id="activeReservations">—</div>
+
+                    <p class="card-description">
+                        Waiting or ready for collection
+                    </p>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="card-top">
+                        <span class="card-label">Outstanding Charges</span>
+                        <span class="card-icon" aria-hidden="true">&#8377;</span>
+                    </div>
+
+                    <div class="card-value" id="outstandingCharges">—</div>
+
+                    <p class="card-description">
+                        Unpaid fines and overdue charges
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Currently Borrowed -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Currently Borrowed</h3>
+                    <p>Keep an eye on your active loans and due dates.</p>
+                </div>
+
+                <a href="/my-loans.html" class="view-all">
+                    View All &rarr;
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="borrowedBooksBody">
+
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                Loading your borrowing information...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- My Reservations -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>My Reservations</h3>
+                    <p>Check the status of books you have reserved.</p>
+                </div>
+
+                <a href="/my-holds.html" class="view-all">
+                    View All &rarr;
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                            <th>Collection Deadline</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reservationsBody">
+
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                Loading your reservations...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p>Everything you need to manage your library account.</p>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+
+
+                <a href="/browse-books.html" class="action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        &#128218;
+                    </div>
+
+                    <h4>Browse Books</h4>
+
+                    <p>
+                        Discover books, search by title or author,
+                        and explore different categories.
+                    </p>
+
+                    <span class="action-link">
+                        Explore Collection &rarr;
+                    </span>
+
+                </a>
+
+
+                <a href="/my-loans.html" class="action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        &#128214;
+                    </div>
+
+                    <h4>My Loans</h4>
+
+                    <p>
+                        Review your borrowed books, due dates,
+                        and previous borrowing activity.
+                    </p>
+
+                    <span class="action-link">
+                        View My Loans &rarr;
+                    </span>
+
+                </a>
+
+
+                <a href="/my-holds.html" class="action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        &#128203;
+                    </div>
+
+                    <h4>My Holds</h4>
+
+                    <p>
+                        Track your reservations and check
+                        when a reserved book is ready.
+                    </p>
+
+                    <span class="action-link">
+                        Manage Reservations &rarr;
+                    </span>
+
+                </a>
+
+
+                <a href="/my-fines.html" class="action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        &#8377;
+                    </div>
+
+                    <h4>My Fines</h4>
+
+                    <p>
+                        Review overdue charges, replacement charges,
+                        and your outstanding balance.
+                    </p>
+
+                    <span class="action-link">
+                        View Charges &rarr;
+                    </span>
+
+                </a>
+
+
+                <a href="/my-payments.html" class="action-card">
+
+                    <div class="action-icon" aria-hidden="true">
+                        &#128179;
+                    </div>
+
+                    <h4>My Payments</h4>
+
+                    <p>
+                        Review recorded payments, payment methods,
+                        and your payment history.
+                    </p>
+
+                    <span class="action-link">
+                        View Payment History &rarr;
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+        &copy; 2026 ReadWell Library Management System. All rights reserved.
+    </footer>
+
+
+    <!-- Dashboard JavaScript -->
+    <script src="/member-dashboard.js"></script>
+
+</body>
+</html>

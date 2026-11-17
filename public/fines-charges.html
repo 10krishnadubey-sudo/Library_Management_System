@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fines & Charges | ReadWell</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FAF9F6;
+            color: #202923;
+        }
+
+        header {
+            background: #204638;
+            color: white;
+            padding: 18px 5%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #246451;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777F79;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card,
+        .table-card {
+            background: #FFFFFF;
+            border: 1px solid #E8E7DF;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .summary-card {
+            padding: 22px;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #777F79;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 27px;
+            font-weight: bold;
+            color: #204638;
+        }
+
+        .table-card {
+            padding: 24px;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h2 {
+            font-size: 21px;
+        }
+
+        .table-heading p {
+            color: #777F79;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 11px 12px;
+            border: 1px solid #E8E7DF;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filters select {
+            min-width: 150px;
+        }
+
+        button {
+            background: #246451;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1B4F40;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead {
+            background: #F2F1EA;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #E8E7DF;
+            font-size: 13px;
+        }
+
+        th {
+            color: #204638;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .unpaid {
+            background: #FFF0D5;
+            color: #9A6200;
+        }
+
+        .paid {
+            background: #DFF3E5;
+            color: #218838;
+        }
+
+        .charge-type {
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 15px 0;
+            color: #777F79;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #C0392B;
+        }
+
+        @media (max-width: 750px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="brand">R | ReadWell</div>
+            <div>Fines & Charges Management</div>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <a href="/librarian-dashboard.html" class="back-link">
+            ← Back to Librarian Dashboard
+        </a>
+
+        <section class="page-heading">
+            <h1>Fines & Charges</h1>
+            <p>
+                View overdue fines, replacement charges and outstanding
+                amounts associated with library loans.
+            </p>
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Total Unpaid Charges</h3>
+                <p id="unpaidTotal">₹0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Paid Charges</h3>
+                <p id="paidTotal">₹0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Fine Records</h3>
+                <p id="fineCount">0</p>
+            </div>
+
+        </section>
+
+        <section class="table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h2>Fine Records</h2>
+                    <p>Review and filter all recorded charges.</p>
+                </div>
+
+                <button type="button" id="refreshFines">
+                    Refresh Records
+                </button>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by member, book or fine ID..."
+                    aria-label="Search fine records"
+                >
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="ALL">All Statuses</option>
+                    <option value="UNPAID">Unpaid</option>
+                    <option value="PAID">Paid</option>
+                </select>
+
+                <select id="typeFilter" aria-label="Filter by charge type">
+                    <option value="ALL">All Charge Types</option>
+                    <option value="OVERDUE">Overdue</option>
+                    <option value="REPLACEMENT">Replacement</option>
+                </select>
+            </div>
+
+            <p id="tableMessage" class="message" aria-live="polite">
+                Loading fine records...
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fine ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Accession No.</th>
+                            <th>Charge Type</th>
+                            <th>Amount</th>
+                            <th>Charge Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="finesTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="fines-charges.js"></script>
+
+</body>
+</html>

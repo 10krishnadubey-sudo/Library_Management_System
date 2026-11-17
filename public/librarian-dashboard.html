@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Librarian Dashboard | ReadWell</title>
+
+    <style>
+        :root {
+            --primary: #204638;
+            --primary-button: #246451;
+            --primary-hover: #1B4F40;
+
+            --page-background: #FAF9F6;
+            --card-background: #FFFFFF;
+
+            --text-primary: #202923;
+            --text-secondary: #777F79;
+
+            --border: #E8E7DF;
+            --soft-green: #EDF4EF;
+            --soft-neutral: #F2F1EB;
+
+            --success: #218838;
+            --danger: #C0392B;
+
+            --shadow: 0 4px 16px rgba(32, 70, 56, 0.045);
+            --shadow-hover: 0 12px 28px rgba(32, 70, 56, 0.10);
+
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--page-background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .topbar {
+            background: var(--primary);
+            color: #FFFFFF;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .topbar-inner {
+            max-width: 1440px;
+            min-height: 76px;
+            margin: 0 auto;
+            padding: 14px 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 11px;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-tagline {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 10px 16px;
+
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 8px;
+
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: background 0.2s ease;
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.20);
+        }
+
+        .logout-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        /* =========================
+           MAIN LAYOUT
+        ========================= */
+
+        .main-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 38px 36px 55px;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            color: var(--primary-button);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 3vw, 36px);
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+            margin-bottom: 9px;
+        }
+
+        .page-description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 700px;
+        }
+
+        /* =========================
+           WELCOME BANNER
+        ========================= */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+
+            padding: 30px 32px;
+            margin-bottom: 38px;
+
+            border: 1px solid #DCE7DE;
+            border-radius: var(--radius);
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #EDF4EF 0%,
+                    #F7F8F1 100%
+                );
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-label {
+            color: var(--primary-button);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .welcome-banner h2 {
+            font-size: clamp(22px, 2.3vw, 29px);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            max-width: 700px;
+            color: #5D6C63;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            flex-shrink: 0;
+
+            width: 90px;
+            height: 90px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 24px;
+            background: rgba(32, 70, 56, 0.08);
+
+            font-size: 43px;
+        }
+
+        /* =========================
+           SECTION HEADINGS
+        ========================= */
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+
+            margin-bottom: 19px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .section-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* =========================
+           MANAGEMENT CARDS
+        ========================= */
+
+        .management-section {
+            margin-bottom: 40px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .management-card {
+            min-width: 0;
+            min-height: 245px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            padding: 24px;
+
+            background: var(--card-background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            transition:
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+        }
+
+        .management-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: #C8D9CC;
+        }
+
+        .card-icon {
+            width: 49px;
+            height: 49px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+            background: var(--soft-green);
+
+            font-size: 25px;
+            margin-bottom: 19px;
+        }
+
+        .management-card h3 {
+            font-size: 17px;
+            line-height: 1.4;
+            margin-bottom: 9px;
+        }
+
+        .management-card p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .card-button {
+            width: 100%;
+            min-height: 43px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 10px 14px;
+
+            background: var(--primary-button);
+            color: #FFFFFF;
+
+            border: 1px solid var(--primary-button);
+            border-radius: 8px;
+
+            text-decoration: none;
+            text-align: center;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .card-button:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        .card-button:focus-visible,
+        .logout-button:focus-visible,
+        .refresh-button:focus-visible,
+        .approve-button:focus-visible {
+            outline: 3px solid #A7D9B4;
+            outline-offset: 3px;
+        }
+
+        .button-arrow {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        /* =========================
+           MEMBER APPROVALS
+        ========================= */
+
+        .approvals-section {
+            padding: 27px;
+
+            background: var(--card-background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+        }
+
+        .approvals-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            margin-bottom: 22px;
+        }
+
+        .approvals-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .approvals-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            border-radius: 12px;
+            background: var(--soft-green);
+
+            font-size: 24px;
+        }
+
+        .approvals-title h2 {
+            font-size: 21px;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .approvals-title p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .refresh-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            min-height: 41px;
+            padding: 10px 15px;
+
+            background: #FFFFFF;
+            border: 1px solid #CBD9CE;
+            border-radius: 8px;
+
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: background 0.2s ease;
+        }
+
+        .refresh-button:hover {
+            background: var(--soft-green);
+        }
+
+        .refresh-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .approvals-content {
+            min-height: 90px;
+        }
+
+        .approval-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 19px 20px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: #FCFCFA;
+
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .approval-message.success {
+            background: #F0F7F1;
+            border-color: #D7E8D9;
+            color: #28633A;
+        }
+
+        .approval-message.error {
+            background: #FFF5F3;
+            border-color: #F0D6D1;
+            color: var(--danger);
+        }
+
+        .approval-message-icon {
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .pending-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 27px;
+            height: 27px;
+            padding: 0 8px;
+
+            border-radius: 20px;
+            background: var(--soft-green);
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           PENDING MEMBERS TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        .members-table thead {
+            background: var(--soft-neutral);
+        }
+
+        .members-table th {
+            padding: 15px 16px;
+
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            text-align: left;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .members-table td {
+            padding: 15px 16px;
+
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .members-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .members-table tbody tr:hover {
+            background: #FAFCFA;
+        }
+
+        .approve-button {
+            padding: 8px 13px;
+
+            background: var(--primary-button);
+            color: #FFFFFF;
+
+            border: none;
+            border-radius: 7px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .approve-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .approve-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            background: #FFFFFF;
+        }
+
+        .footer-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 1150px) {
+            .management-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .management-card {
+                min-height: 235px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .topbar-inner {
+                padding: 14px 22px;
+            }
+
+            .main-container {
+                padding: 30px 22px 42px;
+            }
+
+            .management-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .management-card {
+                padding: 20px;
+            }
+
+            .welcome-banner {
+                padding: 25px;
+            }
+
+            .approvals-section {
+                padding: 21px;
+            }
+
+            .footer-inner {
+                padding: 18px 22px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .topbar-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .main-container {
+                padding: 25px 15px 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .welcome-banner {
+                padding: 21px;
+            }
+
+            .welcome-icon {
+                display: none;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .management-card {
+                min-height: auto;
+                padding: 22px;
+            }
+
+            .card-icon {
+                margin-bottom: 14px;
+            }
+
+            .section-heading h2 {
+                font-size: 20px;
+            }
+
+            .approvals-section {
+                padding: 17px;
+            }
+
+            .approvals-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .approvals-title h2 {
+                font-size: 19px;
+            }
+
+            .refresh-button {
+                width: 100%;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <a href="/librarian-dashboard.html" class="brand">
+                <div class="brand-mark">R</div>
+
+                <div>
+                    <div class="brand-name">ReadWell</div>
+                    <div class="brand-tagline">
+                        Discover more. Read more.
+                    </div>
+                </div>
+            </a>
+
+            <div class="header-right">
+                <span class="header-label">
+                    Librarian Workspace
+                </span>
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton">
+
+                    <span>Log out</span>
+                    <span aria-hidden="true">↗</span>
+
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-container">
+
+        <!-- Page heading -->
+
+        <section class="page-heading">
+
+            <div class="eyebrow">
+                Library Administration
+            </div>
+
+            <h1>Librarian Dashboard</h1>
+
+            <p class="page-description">
+                Manage your library operations, members, and transactions
+                from one organized workspace.
+            </p>
+
+        </section>
+
+
+        <!-- Welcome banner -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <div class="welcome-label">
+                    Your workspace
+                </div>
+
+                <h2>Welcome back, Librarian!</h2>
+
+                <p>
+                    Everything you need to manage books, members, loans,
+                    reservations, fines, and payments is available here.
+                </p>
+
+            </div>
+
+            <div class="welcome-icon" aria-hidden="true">
+                📚
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             MANAGEMENT CARDS
+        ========================== -->
+
+        <section class="management-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-label">
+                        Workspace
+                    </div>
+
+                    <h2>Library Management</h2>
+
+                    <p>
+                        Select a section to manage its records and activities.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="management-grid">
+
+                <!-- Book Management -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        📚
+                    </div>
+
+                    <h3>Book Management</h3>
+
+                    <p>
+                        Manage your book catalogue, categories, and physical
+                        copies available in the library.
+                    </p>
+
+                    <a
+                        href="/book-management.html"
+                        class="card-button">
+
+                        Manage Books
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Member Management -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        👥
+                    </div>
+
+                    <h3>Member Management</h3>
+
+                    <p>
+                        Review registrations, approve members, and manage
+                        member account status.
+                    </p>
+
+                    <a
+                        href="#memberApprovals"
+                        class="card-button">
+
+                        Manage Members
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Loans and Returns -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        📖
+                    </div>
+
+                    <h3>Loans &amp; Returns</h3>
+
+                    <p>
+                        Issue books, process returns, track due dates,
+                        and handle lost books.
+                    </p>
+
+                    <a
+                        href="/loans-returns.html"
+                        class="card-button">
+
+                        Manage Loans &amp; Returns
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Holds and Reservations -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        ⏳
+                    </div>
+
+                    <h3>Holds &amp; Reservations</h3>
+
+                    <p>
+                        Manage waiting lists, allocate available copies,
+                        and track collection deadlines.
+                    </p>
+
+                    <a
+                        href="/holds-reservations.html"
+                        class="card-button">
+
+                        Manage Holds &amp; Reservations
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Fines and Charges -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        ₹
+                    </div>
+
+                    <h3>Fines &amp; Charges</h3>
+
+                    <p>
+                        Review overdue fines, replacement charges,
+                        and outstanding member balances.
+                    </p>
+
+                    <a
+                        href="/fines-charges.html"
+                        class="card-button">
+
+                        Manage Fines &amp; Charges
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Payments -->
+
+                <article class="management-card">
+
+                    <div class="card-icon" aria-hidden="true">
+                        💳
+                    </div>
+
+                    <h3>Payments</h3>
+
+                    <p>
+                        Record received payments through Cash or UPI
+                        and review payment history.
+                    </p>
+
+                    <a
+                        href="/payments.html"
+                        class="card-button">
+
+                        Manage Payments
+                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             MEMBER APPROVALS
+        ========================== -->
+
+        <section
+            class="approvals-section"
+            id="memberApprovals">
+
+            <div class="approvals-header">
+
+                <div class="approvals-title">
+
+                    <div class="approvals-icon" aria-hidden="true">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Member Approvals
+
+                            <span
+                                class="pending-count"
+                                id="pendingCount"
+                                hidden>
+                                0
+                            </span>
+                        </h2>
+
+                        <p>
+                            Review and approve new member registrations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="refresh-button"
+                    id="refreshMembers">
+
+                    <span aria-hidden="true">↻</span>
+                    Refresh Members
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="approvals-content"
+                id="approvalsContent"
+                aria-live="polite">
+
+                <div class="approval-message">
+                    <span
+                        class="approval-message-icon"
+                        aria-hidden="true">
+                        ⏳
+                    </span>
+
+                    <span>Loading member registrations...</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <div>
+                <span class="footer-brand">R | ReadWell</span>
+                <span> — Library Management System</span>
+            </div>
+
+            <div>
+                Manage your library with confidence.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         DASHBOARD JAVASCRIPT
+    ========================== -->
+
+    <script>
+        // ==========================================
+        // ELEMENT REFERENCES
+        // ==========================================
+
+        const logoutButton =
+            document.getElementById('logoutButton');
+
+        const refreshMembersButton =
+            document.getElementById('refreshMembers');
+
+        const approvalsContent =
+            document.getElementById('approvalsContent');
+
+        const pendingCount =
+            document.getElementById('pendingCount');
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        logoutButton.addEventListener('click', async () => {
+
+            const confirmed = confirm(
+                'Are you sure you want to log out of ReadWell?'
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            logoutButton.disabled = true;
+            logoutButton.textContent = 'Logging out...';
+
+            try {
+
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || 'Unable to log out.'
+                    );
+                }
+
+                window.location.replace('/auth.html');
+
+            } catch (error) {
+
+                alert(
+                    error.message ||
+                    'Unable to log out. Please try again.'
+                );
+
+                logoutButton.disabled = false;
+                logoutButton.innerHTML =
+                    '<span>Log out</span><span aria-hidden="true">↗</span>';
+
+            }
+
+        });
+
+
+        // ==========================================
+        // DISPLAY APPROVAL MESSAGES
+        // ==========================================
+
+        function showApprovalMessage(
+            message,
+            type = 'normal',
+            icon = 'ℹ'
+        ) {
+
+            approvalsContent.innerHTML = '';
+
+            const messageBox = document.createElement('div');
+
+            messageBox.className = 'approval-message';
+
+            if (type === 'success') {
+                messageBox.classList.add('success');
+            }
+
+            if (type === 'error') {
+                messageBox.classList.add('error');
+            }
+
+            const iconElement = document.createElement('span');
+
+            iconElement.className = 'approval-message-icon';
+            iconElement.setAttribute('aria-hidden', 'true');
+            iconElement.textContent = icon;
+
+            const textElement = document.createElement('span');
+
+            textElement.textContent = message;
+
+            messageBox.appendChild(iconElement);
+            messageBox.appendChild(textElement);
+
+            approvalsContent.appendChild(messageBox);
+
+        }
+
+
+        // ==========================================
+        // LOAD PENDING MEMBERS
+        // ==========================================
+
+        async function loadPendingMembers() {
+
+            refreshMembersButton.disabled = true;
+
+            refreshMembersButton.innerHTML =
+                '<span aria-hidden="true">↻</span> Loading...';
+
+            showApprovalMessage(
+                'Loading member registrations...',
+                'normal',
+                '⏳'
+            );
+
+            try {
+
+                const response = await fetch(
+                    '/api/librarian/pending-members'
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message ||
+                        'Unable to load member registrations.'
+                    );
+                }
+
+                const members = data.members || [];
+
+                pendingCount.textContent = members.length;
+                pendingCount.hidden = members.length === 0;
+
+                if (members.length === 0) {
+
+                    showApprovalMessage(
+                        'All caught up! There are no pending member registrations.',
+                        'success',
+                        '✓'
+                    );
+
+                    return;
+
+                }
+
+                renderPendingMembers(members);
+
+            } catch (error) {
+
+                pendingCount.hidden = true;
+
+                showApprovalMessage(
+                    error.message ||
+                    'Unable to load pending member registrations.',
+                    'error',
+                    '!'
+                );
+
+                console.error(
+                    'Load pending members error:',
+                    error
+                );
+
+            } finally {
+
+                refreshMembersButton.disabled = false;
+
+                refreshMembersButton.innerHTML =
+                    '<span aria-hidden="true">↻</span> Refresh Members';
+
+            }
+
+        }
+
+
+        // ==========================================
+        // RENDER PENDING MEMBER TABLE
+        // ==========================================
+
+        function renderPendingMembers(members) {
+
+            approvalsContent.innerHTML = '';
+
+            const wrapper = document.createElement('div');
+
+            wrapper.className = 'table-wrapper';
+
+            const table = document.createElement('table');
+
+            table.className = 'members-table';
+
+            const thead = document.createElement('thead');
+
+            const headerRow = document.createElement('tr');
+
+            const headers = [
+                'Member ID',
+                'Member Name',
+                'Email',
+                'Phone',
+                'Registration Date',
+                'Action'
+            ];
+
+            headers.forEach(headerText => {
+
+                const th = document.createElement('th');
+
+                th.textContent = headerText;
+
+                headerRow.appendChild(th);
+
+            });
+
+            thead.appendChild(headerRow);
+
+            const tbody = document.createElement('tbody');
+
+            members.forEach(member => {
+
+                const row = document.createElement('tr');
+
+                const memberIdCell = document.createElement('td');
+                memberIdCell.textContent = member.Member_ID ?? '-';
+
+                const nameCell = document.createElement('td');
+                nameCell.textContent = member.Member_Name ?? '-';
+
+                const emailCell = document.createElement('td');
+                emailCell.textContent = member.Email ?? '-';
+
+                const phoneCell = document.createElement('td');
+                phoneCell.textContent = member.Phone ?? '-';
+
+                const dateCell = document.createElement('td');
+                dateCell.textContent =
+                    formatRegistrationDate(member.Registration_Date);
+
+                const actionCell = document.createElement('td');
+
+                const approveButton =
+                    document.createElement('button');
+
+                approveButton.type = 'button';
+                approveButton.className = 'approve-button';
+                approveButton.textContent = 'Approve';
+
+                approveButton.addEventListener('click', () => {
+                    approveMember(member.Member_ID, approveButton);
+                });
+
+                actionCell.appendChild(approveButton);
+
+                row.appendChild(memberIdCell);
+                row.appendChild(nameCell);
+                row.appendChild(emailCell);
+                row.appendChild(phoneCell);
+                row.appendChild(dateCell);
+                row.appendChild(actionCell);
+
+                tbody.appendChild(row);
+
+            });
+
+            table.appendChild(thead);
+            table.appendChild(tbody);
+
+            wrapper.appendChild(table);
+
+            approvalsContent.appendChild(wrapper);
+
+        }
+
+
+        // ==========================================
+        // FORMAT REGISTRATION DATE
+        // ==========================================
+
+        function formatRegistrationDate(dateValue) {
+
+            if (!dateValue) {
+                return '-';
+            }
+
+            const dateString = String(dateValue).slice(0, 10);
+
+            const parts = dateString.split('-');
+
+            if (parts.length !== 3) {
+                return dateString;
+            }
+
+            const [year, month, day] = parts;
+
+            const monthName = new Date(
+                Number(year),
+                Number(month) - 1,
+                1
+            ).toLocaleString('en-IN', {
+                month: 'short'
+            });
+
+            return `${day} ${monthName} ${year}`;
+
+        }
+
+
+        // ==========================================
+        // APPROVE MEMBER
+        // ==========================================
+
+        async function approveMember(memberId, button) {
+
+            const confirmed = confirm(
+                `Approve member ID ${memberId}?\n\n` +
+                'This will activate the member account.'
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Approving...';
+
+            try {
+
+                const response = await fetch(
+                    `/api/librarian/members/${memberId}/approve`,
+                    {
+                        method: 'PATCH'
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || 'Unable to approve member.'
+                    );
+                }
+
+                await loadPendingMembers();
+
+            } catch (error) {
+
+                alert(
+                    error.message ||
+                    'Unable to approve member. Please try again.'
+                );
+
+                console.error(
+                    'Approve member error:',
+                    error
+                );
+
+                button.disabled = false;
+                button.textContent = 'Approve';
+
+            }
+
+        }
+
+
+        // ==========================================
+        // REFRESH MEMBER LIST
+        // ==========================================
+
+        refreshMembersButton.addEventListener(
+            'click',
+            loadPendingMembers
+        );
+
+
+        // ==========================================
+        // INITIALIZE DASHBOARD
+        // ==========================================
+
+        loadPendingMembers();
+
+    </script>
+
+</body>
+</html>

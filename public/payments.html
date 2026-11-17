@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payments Management | ReadWell</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FAF9F6;
+            color: #202923;
+        }
+
+        header {
+            background: #204638;
+            color: white;
+            padding: 16px 20px;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .page-label {
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #246451;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #777F79;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #E8E7DF;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .summary-card p {
+            color: #777F79;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #204638;
+            font-size: 25px;
+        }
+
+        .section {
+            background: white;
+            border: 1px solid #E8E7DF;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+        }
+
+        .section-header p {
+            color: #777F79;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select {
+            font: inherit;
+            padding: 11px;
+            border: 1px solid #E8E7DF;
+            border-radius: 7px;
+            background: white;
+            min-width: 0;
+        }
+
+        input {
+            flex: 1;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #246451;
+            outline-offset: 1px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        thead {
+            background: #F2F1EB;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #E8E7DF;
+            font-size: 13px;
+        }
+
+        th {
+            color: #204638;
+        }
+
+        .message {
+            color: #777F79;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+
+        .error {
+            color: #C0392B;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px;
+            color: #777F79;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            background: #246451;
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1B4F40;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 700px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="brand">R | ReadWell</div>
+            <div class="page-label">Payments Management</div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <a href="/librarian-dashboard.html" class="back-link">
+            ← Back to Librarian Dashboard
+        </a>
+
+        <h1>Payments Management</h1>
+
+        <p class="description">
+            Record payments for outstanding fines, track payment status,
+            and review payment history.
+        </p>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Total Outstanding Charges</p>
+                <h2 id="outstandingTotal">₹0.00</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Successful Payments</p>
+                <h2 id="successfulTotal">₹0.00</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Successful Payment Records</p>
+                <h2 id="paymentCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Outstanding Fines</h2>
+                    <p>Review unpaid charges and record their payments.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn"
+                    id="refreshFines">
+                    Refresh Records
+                </button>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="fineSearch"
+                    placeholder="Search by member name, book name or fine ID..."
+                    aria-label="Search outstanding fines">
+
+                <select id="paymentMethod" aria-label="Payment method">
+                    <option value="UPI">UPI</option>
+                    <option value="CASH">Cash</option>
+                </select>
+            </div>
+
+            <p id="fineMessage" class="message" aria-live="polite">
+                Payments will appear here once the records are connected.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fine ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Charge Type</th>
+                            <th>Amount Due</th>
+                            <th>Payment Method</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="unpaidFinesBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Loading outstanding fines...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Payment History</h2>
+                    <p>Review previously recorded payments.</p>
+                </div>
+            </div>
+
+            <p id="historyMessage" class="message">
+                Payment history will appear here once connected.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Fine ID</th>
+                            <th>Amount Paid</th>
+                            <th>Payment Method</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentHistoryBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Payment history will be loaded in the next step.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+<script src="payments.js"></script>
+</body>
+</html>

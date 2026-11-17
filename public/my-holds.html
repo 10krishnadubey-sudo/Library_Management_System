@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Holds | ReadWell</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #204638;
+            --button: #246451;
+            --hover: #1B4F40;
+            --background: #FAF9F6;
+            --white: #FFFFFF;
+            --text: #202923;
+            --muted: #777F79;
+            --border: #E8E7DF;
+            --success: #218838;
+            --error: #C0392B;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #DCE8E1;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .secondary-nav {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+        }
+
+        .secondary-nav-inner {
+            max-width: 1380px;
+            width: 90%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            min-height: 52px;
+            overflow-x: auto;
+        }
+
+        .secondary-nav-inner a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 52px;
+            color: #59615C;
+            font-size: 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            padding-top: 3px;
+        }
+
+        .secondary-nav-inner a:hover {
+            color: var(--primary);
+        }
+
+        .secondary-nav-inner a.active {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom-color: var(--button);
+        }
+
+        .logout-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1250px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+        }
+
+        .notice {
+            display: none;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .notice.error {
+            display: block;
+            background: #FCE8E6;
+            color: var(--error);
+            border: 1px solid #F3C5C1;
+        }
+
+        .notice.success {
+            display: block;
+            background: #E8F5E9;
+            color: var(--success);
+            border: 1px solid #C8E6C9;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: var(--white);
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .summary-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card h2 {
+            color: var(--primary);
+            font-size: 29px;
+        }
+
+        .section-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .filters {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 190px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--button);
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: var(--button);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--hover);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: #F5F6F2;
+            color: var(--primary);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #FCFCFA;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status.waiting {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status.ready {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .status.fulfilled {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .status.cancelled,
+        .status.expired {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+        }
+
+        .table-footer {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .navbar {
+                align-items: center;
+            }
+
+            .secondary-nav-inner {
+                gap: 22px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 14px 4%;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .secondary-nav-inner {
+                gap: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-card h2 {
+                font-size: 24px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .filters {
+                padding: 15px;
+            }
+
+            .filters input,
+            .filters select,
+            .filters button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Green Header -->
+    <header class="navbar">
+        <a href="/member-dashboard.html" class="brand">
+            <div class="logo">R</div>
+            <div>
+                <h2>ReadWell</h2>
+                <p>Discover more. Read more.</p>
+            </div>
+        </a>
+
+        <div class="header-right">
+            <span>Member Portal</span>
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- White Navigation Bar -->
+    <nav class="secondary-nav" aria-label="Member navigation">
+        <div class="secondary-nav-inner">
+            <a href="/member-dashboard.html">Dashboard</a>
+            <a href="/browse-books.html">Browse Books</a>
+            <a href="/my-loans.html">My Loans</a>
+            <a href="/my-holds.html" class="active">My Holds</a>
+            <a href="/my-fines.html">My Fines</a>
+            <a href="/my-payments.html">My Payments</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>My Holds & Reservations</h1>
+            <p>Track your book reservations and collection deadlines.</p>
+        </section>
+
+        <div id="holdsNotice" class="notice" role="alert"></div>
+
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <p>Total Reservations</p>
+                <h2 id="totalHoldsCount">0</h2>
+            </article>
+
+            <article class="summary-card">
+                <p>Waiting</p>
+                <h2 id="waitingHoldsCount">0</h2>
+            </article>
+
+            <article class="summary-card">
+                <p>Ready for Collection</p>
+                <h2 id="readyHoldsCount">0</h2>
+            </article>
+
+            <article class="summary-card">
+                <p>Completed / Closed</p>
+                <h2 id="closedHoldsCount">0</h2>
+            </article>
+
+        </section>
+
+        <section class="section-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Current Reservations</h2>
+                    <p>Reservations that are waiting or ready for collection.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="activeSearch"
+                    placeholder="Search by book title..."
+                    aria-label="Search current reservations"
+                >
+
+                <select id="activeStatusFilter" aria-label="Filter current reservations">
+                    <option value="ALL">All Current Reservations</option>
+                    <option value="WAITING">Waiting</option>
+                    <option value="READY">Ready for Collection</option>
+                </select>
+
+                <button type="button" class="btn" id="resetActiveFilters">
+                    Reset
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Reservation Date</th>
+                            <th>Status</th>
+                            <th>Collection Deadline</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activeHoldsBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading reservations...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer" id="activeRecordCount">
+                0 reservations
+            </div>
+
+        </section>
+
+        <section class="section-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Reservation History</h2>
+                    <p>Your fulfilled, cancelled, and expired reservations.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="historySearch"
+                    placeholder="Search reservation history..."
+                    aria-label="Search reservation history"
+                >
+
+                <select id="historyStatusFilter" aria-label="Filter reservation history">
+                    <option value="ALL">All History</option>
+                    <option value="FULFILLED">Fulfilled</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="EXPIRED">Expired</option>
+                </select>
+
+                <button type="button" class="btn" id="resetHistoryFilters">
+                    Reset
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Reservation Date</th>
+                            <th>Status</th>
+                            <th>Collection Deadline</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyHoldsBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading reservation history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer" id="historyRecordCount">
+                0 reservations
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ReadWell Library Management System.</p>
+        <p>Discover more. Read more.</p>
+    </footer>
+
+    <script src="/my-holds.js"></script>
+
+</body>
+</html>

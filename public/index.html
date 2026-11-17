@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReadWell | ReadWellry Management System</title>
+
+    <meta
+        name="description"
+        content="Explore books, discover new knowledge, and manage your ReadWellry experience."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <a href="/" class="brand" aria-label="ReadWell home">
+                <span class="brand-icon">R</span>
+                <span>ReadWell<span class="brand-period">.</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#catalogue" class="nav-link">Explore Books</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="/auth.html#login">Log in</a>
+                <a href="/auth.html#register" class="button button-primary nav-button">
+                    Get Started <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+                type="button"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#catalogue">Explore Books</a>
+            <a href="#about">About</a>
+            <a href="#login">Log in</a>
+            <a href="#register">Get Started</a>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero container" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR NEXT CHAPTER STARTS HERE
+                </div>
+
+                <h1>
+                    A world of knowledge,
+                    <span>one book at a time.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover your next great read, explore new ideas,
+                    and make every visit to your ReadWellry worthwhile.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#catalogue" class="button button-primary">
+                        Explore the collection
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="#about" class="text-link">
+                        Discover ReadWell
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="avatar-stack" aria-hidden="true">
+                        <span>A</span>
+                        <span>R</span>
+                        <span>S</span>
+                        <span>+</span>
+                    </div>
+
+                    <div>
+                        <strong>Your ReadWellry, organised.</strong>
+                        <p>Find books. Track loans. Stay informed.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="visual-topline">
+                    <span>THE READING ROOM</span>
+                    <span class="visual-indicator">● OPEN TO DISCOVERY</span>
+                </div>
+
+                <div class="book-stage">
+
+                    <div class="book-cover book-cover-one">
+                        <span class="cover-label">THE ART OF</span>
+                        <h2>Thinking<br>Clearly</h2>
+                        <div class="cover-decoration"></div>
+                        <span class="cover-author">A GUIDE TO BETTER IDEAS</span>
+                    </div>
+
+                    <div class="book-cover book-cover-two">
+                        <span class="cover-label">A JOURNEY THROUGH</span>
+                        <h2>The<br>Universe</h2>
+                        <div class="universe-decoration">✳</div>
+                        <span class="cover-author">SPACE · TIME · POSSIBILITY</span>
+                    </div>
+
+                    <div class="book-cover book-cover-three">
+                        <span class="cover-label">BUILD YOUR FUTURE</span>
+                        <h2>Design<br>Your Life</h2>
+                        <div class="design-decoration"></div>
+                        <span class="cover-author">IDEAS INTO ACTION</span>
+                    </div>
+
+                </div>
+
+                <div class="visual-bottomline">
+                    <div>
+                        <span class="visual-small-label">A SPACE FOR</span>
+                        <strong>Curiosity & Growth</strong>
+                    </div>
+
+                    <div class="visual-arrow" aria-hidden="true">↗</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ReadWellry Information -->
+        <section class="highlights">
+            <div class="container highlights-grid">
+
+                <div class="highlight-item">
+                    <span class="highlight-icon">01</span>
+                    <div>
+                        <h3>Explore freely</h3>
+                        <p>Discover books across categories.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <span class="highlight-icon">02</span>
+                    <div>
+                        <h3>Stay organised</h3>
+                        <p>Keep track of your borrowed books.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <span class="highlight-icon">03</span>
+                    <div>
+                        <h3>Read without worry</h3>
+                        <p>Stay informed about due dates and holds.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Catalogue -->
+        <section class="catalogue-section container" id="catalogue">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">YOUR NEXT GREAT READ</span>
+                    <h2>Explore the collection<span class="heading-period">.</span></h2>
+
+                    <p class="section-description">
+                        Browse the books in our collection and discover
+                        something worth reading.
+                    </p>
+                </div>
+
+                <div class="catalogue-count">
+                    <span class="count-number" id="bookCount">—</span>
+                    <span class="count-label">BOOK TITLES</span>
+                </div>
+
+            </div>
+
+
+            <div class="catalogue-toolbar">
+
+                <label class="search-box" for="bookSearch">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+
+                    <input
+                        type="search"
+                        id="bookSearch"
+                        placeholder="Search by title or author..."
+                        autocomplete="off"
+                    >
+
+                    <span class="search-shortcut">SEARCH</span>
+                </label>
+
+                <label class="sort-control" for="bookSort">
+                    <span>Sort by</span>
+
+                    <select id="bookSort">
+                        <option value="title">Book title</option>
+                        <option value="author">Author name</option>
+                        <option value="available">Availability</option>
+                    </select>
+                </label>
+
+            </div>
+
+
+            <div class="catalogue-status" id="catalogueStatus" role="status">
+                Loading the collection...
+            </div>
+
+            <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No books found</h3>
+                <p>Try another title or author name.</p>
+            </div>
+
+            <div class="catalogue-footer">
+                <p>Looking for your next favourite?</p>
+                <span>Start with a title that sparks your curiosity.</span>
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <div class="container about-content">
+
+                <div class="about-symbol" aria-hidden="true">R.</div>
+
+                <div class="about-copy">
+                    <span class="section-eyebrow">MORE THAN A CATALOGUE</span>
+
+                    <h2>
+                        Better organised.<br>
+                        <span>Better connected.</span>
+                    </h2>
+
+                    <p>
+                        ReadWell brings book discovery and ReadWellry management
+                        together in one place. Explore the collection,
+                        manage borrowing, reserve unavailable books, and
+                        keep track of charges and payments.
+                    </p>
+                </div>
+
+                <a href="#catalogue" class="button button-light">
+                    Browse books <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <a href="/" class="brand footer-brand">
+                <span class="brand-icon">R</span>
+                <span>ReadWell<span class="brand-period">.</span></span>
+            </a>
+
+            <p>Built for readers. Designed for discovery.</p>
+
+            <span class="footer-copyright">
+                © <span id="currentYear"></span> ReadWell ReadWellry
+            </span>
+
+        </div>
+    </footer>
+
+</body>
+</html>

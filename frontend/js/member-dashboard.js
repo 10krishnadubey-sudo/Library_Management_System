@@ -8,18 +8,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-
 // Load dashboard data from the backend
 async function loadMemberDashboard() {
     try {
-        const response = await fetch('/api/member/dashboard');
+        const response = await fetch('/api/member/dashboard', {
+            method: 'GET',
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        console.log('Dashboard API status:', response.status);
+
+        const responseText = await response.text();
+
+        console.log('Dashboard API response:', responseText);
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                `Server returned invalid JSON. HTTP Status: ${response.status}`
+            );
+        }
 
         if (response.status === 401 || response.status === 403) {
             window.location.href = '/auth.html';
             return;
         }
-
-        const result = await response.json();
 
         if (!response.ok || !result.success) {
             showDashboardError(
@@ -33,9 +52,7 @@ async function loadMemberDashboard() {
     } catch (error) {
         console.error('Dashboard error:', error);
 
-        showDashboardError(
-            'Unable to connect to the server. Please try again.'
-        );
+        showDashboardError(error.message);
     }
 }
 
@@ -43,27 +60,54 @@ async function loadMemberDashboard() {
 // Display dashboard information
 function displayMemberDashboard(data) {
     const member = data.member;
-    const summary = data.summary;
+    const stats = data.stats;
 
     document.getElementById('welcomeHeading').textContent =
-        `Welcome, ${member.Member_Name}!`;
+        `Welcome, ${member.name}!`;
 
     document.getElementById('booksBorrowed').textContent =
-        summary.booksBorrowed;
+        stats.activeLoans;
 
     document.getElementById('upcomingDue').textContent =
-        summary.upcomingDue;
+        data.recentLoans.filter(loan => {
+            if (loan.Loan_Status !== 'ACTIVE') return false;
+
+            const dueDate = new Date(loan.Due_Date);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const nextThreeDays = new Date(today);
+            nextThreeDays.setDate(today.getDate() + 3);
+
+            return dueDate >= today && dueDate <= nextThreeDays;
+        }).length;
 
     document.getElementById('activeReservations').textContent =
-        summary.activeReservations;
+        stats.activeHolds;
 
     document.getElementById('outstandingCharges').textContent =
-        formatCurrency(summary.outstandingCharges);
+        formatCurrency(stats.totalPayable);
 
-    displayBorrowedBooks(data.recentLoans);
+    const activeLoans = data.recentLoans
+        .filter(loan => loan.Loan_Status === 'ACTIVE')
+        .map(loan => {
+            const dueDate = new Date(loan.Due_Date);
+            const today = new Date();
+
+            const daysOverdue = Math.max(
+                0,
+                Math.floor((today - dueDate) / (1000 * 60 * 60 * 24))
+            );
+
+            return {
+                ...loan,
+                daysOverdue
+            };
+        });
+
+    displayBorrowedBooks(activeLoans);
     displayReservations(data.recentHolds);
 }
-
 
 // Display borrowed books
 function displayBorrowedBooks(loans) {

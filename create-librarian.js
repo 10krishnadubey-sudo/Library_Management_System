@@ -3,6 +3,7 @@ require('dotenv').config();
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcrypt');
 const readline = require('readline');
+const { dbConfig } = require('./backend/config/db');
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -31,18 +32,6 @@ async function createLibrarian() {
 
         if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
             throw new Error('Password must be at least 8 characters and no more than 72 bytes.');
-        }
-
-        const dbConfig = {
-            host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
-            port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
-            user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
-            password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : (process.env.MYSQLPASSWORD || ''),
-            database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'library_management'
-        };
-
-        if (process.env.DB_SSL === 'true' || process.env.MYSQL_SSL === 'true') {
-            dbConfig.ssl = { rejectUnauthorized: false };
         }
 
         connection = await mysql.createConnection(dbConfig);

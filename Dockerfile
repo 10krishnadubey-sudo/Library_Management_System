@@ -27,12 +27,13 @@ ENV HOST=0.0.0.0
 # Copy node_modules from builder stage
 COPY --from=builder /app/node_modules ./node_modules
 
-# Copy application source files
+# Copy application source files matching new architecture
 COPY package*.json ./
 COPY server.js ./
 COPY create-librarian.js ./
-COPY schema.sql ./
-COPY public ./public
+COPY backend ./backend
+COPY database ./database
+COPY frontend ./frontend
 
 # Use non-root node user provided by the official Node.js image
 USER node

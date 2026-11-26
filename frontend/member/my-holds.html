@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Payments | ReadWell</title>
+    <title>My Holds | ReadWell</title>
 
     <style>
         * {
@@ -37,7 +37,6 @@
             color: inherit;
         }
 
-        /* Green Header */
         .navbar {
             background: var(--primary);
             color: white;
@@ -84,19 +83,8 @@
             font-size: 14px;
         }
 
-        .logout-btn {
-            background: white;
-            color: var(--primary);
-            border: none;
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* White Navigation Bar */
         .secondary-nav {
-            background: white;
+            background: #FFFFFF;
             border-bottom: 1px solid var(--border);
             width: 100%;
         }
@@ -109,6 +97,7 @@
             align-items: center;
             gap: 28px;
             min-height: 52px;
+            overflow-x: auto;
         }
 
         .secondary-nav-inner a {
@@ -117,9 +106,9 @@
             min-height: 52px;
             color: #59615C;
             font-size: 14px;
+            white-space: nowrap;
             border-bottom: 3px solid transparent;
             padding-top: 3px;
-            white-space: nowrap;
         }
 
         .secondary-nav-inner a:hover {
@@ -132,7 +121,16 @@
             border-bottom-color: var(--button);
         }
 
-        /* Main Content */
+        .logout-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
         .container {
             max-width: 1250px;
             width: 92%;
@@ -141,14 +139,6 @@
 
         .page-heading {
             margin-bottom: 25px;
-        }
-
-        .eyebrow {
-            color: var(--button);
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 5px;
         }
 
         .page-heading h1 {
@@ -161,7 +151,6 @@
             color: var(--muted);
         }
 
-        /* Notice */
         .notice {
             display: none;
             padding: 13px 16px;
@@ -177,7 +166,13 @@
             border: 1px solid #F3C5C1;
         }
 
-        /* Summary Cards */
+        .notice.success {
+            display: block;
+            background: #E8F5E9;
+            color: var(--success);
+            border: 1px solid #C8E6C9;
+        }
+
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -186,7 +181,7 @@
         }
 
         .summary-card {
-            background: white;
+            background: var(--white);
             padding: 22px;
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -196,32 +191,16 @@
         .summary-card p {
             color: var(--muted);
             font-size: 14px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .summary-card h2 {
             color: var(--primary);
-            font-size: 27px;
-            overflow-wrap: anywhere;
+            font-size: 29px;
         }
 
-        .summary-card.success h2 {
-            color: var(--success);
-        }
-
-        .summary-card.failed h2 {
-            color: var(--error);
-        }
-
-        .summary-note {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 8px;
-        }
-
-        /* Payment History */
         .section-card {
-            background: white;
+            background: var(--white);
             border: 1px solid var(--border);
             border-radius: 12px;
             margin-bottom: 25px;
@@ -231,6 +210,11 @@
         .section-header {
             padding: 20px 22px;
             border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .section-header h2 {
@@ -296,7 +280,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 900px;
+            min-width: 850px;
         }
 
         th,
@@ -326,11 +310,6 @@
             border-bottom: none;
         }
 
-        .amount {
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
         .status {
             display: inline-block;
             padding: 5px 10px;
@@ -340,24 +319,25 @@
             white-space: nowrap;
         }
 
-        .status.successful {
+        .status.waiting {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status.ready {
             background: #D4EDDA;
             color: #155724;
         }
 
-        .status.failed {
-            background: #F8D7DA;
-            color: #721C24;
+        .status.fulfilled {
+            background: #D1ECF1;
+            color: #0C5460;
         }
 
-        .method {
-            display: inline-block;
-            padding: 5px 9px;
-            background: #EAF0EB;
-            color: var(--primary);
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: bold;
+        .status.cancelled,
+        .status.expired {
+            background: #F8D7DA;
+            color: #721C24;
         }
 
         .empty-message {
@@ -373,25 +353,6 @@
             font-size: 13px;
         }
 
-        .info-card {
-            padding: 18px 22px;
-            background: #EEF3EF;
-            border: 1px solid #DCE8DE;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
-
-        .info-card h3 {
-            color: var(--primary);
-            font-size: 15px;
-            margin-bottom: 5px;
-        }
-
-        .info-card p {
-            color: #59615C;
-            font-size: 13px;
-        }
-
         .footer {
             text-align: center;
             padding: 25px;
@@ -399,15 +360,17 @@
             font-size: 13px;
         }
 
-        /* Responsive Design */
         @media (max-width: 900px) {
             .summary-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
+            .navbar {
+                align-items: center;
+            }
+
             .secondary-nav-inner {
                 gap: 22px;
-                overflow-x: auto;
             }
         }
 
@@ -434,7 +397,7 @@
             }
 
             .summary-card h2 {
-                font-size: 22px;
+                font-size: 24px;
             }
 
             .page-heading h1 {
@@ -463,9 +426,8 @@
 
     <!-- Green Header -->
     <header class="navbar">
-        <a href="/member-dashboard.html" class="brand">
+        <a href="member-dashboard.html" class="brand">
             <div class="logo">R</div>
-
             <div>
                 <h2>ReadWell</h2>
                 <p>Discover more. Read more.</p>
@@ -474,7 +436,6 @@
 
         <div class="header-right">
             <span>Member Portal</span>
-
             <button type="button" class="logout-btn" id="logoutBtn">
                 Logout
             </button>
@@ -482,90 +443,75 @@
     </header>
 
     <!-- White Navigation Bar -->
-    <nav class="secondary-nav">
+    <nav class="secondary-nav" aria-label="Member navigation">
         <div class="secondary-nav-inner">
-            <a href="/member-dashboard.html">Dashboard</a>
-            <a href="/browse-books.html">Browse Books</a>
-            <a href="/my-loans.html">My Loans</a>
-            <a href="/my-holds.html">My Holds</a>
-            <a href="/my-fines.html">My Fines</a>
-            <a href="/my-payments.html" class="active">My Payments</a>
+            <a href="member-dashboard.html">Dashboard</a>
+            <a href="../browse-books.html">Browse Books</a>
+            <a href="my-loans.html">My Loans</a>
+            <a href="my-holds.html" class="active">My Holds</a>
+            <a href="my-fines.html">My Fines</a>
+            <a href="my-payments.html">My Payments</a>
         </div>
     </nav>
 
     <main class="container">
 
         <section class="page-heading">
-            <div class="eyebrow">PAYMENT ACTIVITY</div>
-            <h1>My Payments</h1>
-            <p>Review your payment history and track payment outcomes.</p>
+            <h1>My Holds & Reservations</h1>
+            <p>Track your book reservations and collection deadlines.</p>
         </section>
 
-        <div id="paymentsNotice" class="notice" role="alert"></div>
+        <div id="holdsNotice" class="notice" role="alert"></div>
 
-        <!-- Summary Cards -->
         <section class="summary-grid">
 
             <article class="summary-card">
-                <p>Total Payments</p>
-                <h2 id="totalPaymentsAmount">₹0.00</h2>
-                <div class="summary-note">All recorded payment attempts</div>
-            </article>
-
-            <article class="summary-card success">
-                <p>Successfully Paid</p>
-                <h2 id="successfulPaymentsAmount">₹0.00</h2>
-                <div class="summary-note">Amount paid successfully</div>
-            </article>
-
-            <article class="summary-card failed">
-                <p>Failed Payments</p>
-                <h2 id="failedPaymentsCount">0</h2>
-                <div class="summary-note">Unsuccessful attempts</div>
+                <p>Total Reservations</p>
+                <h2 id="totalHoldsCount">0</h2>
             </article>
 
             <article class="summary-card">
-                <p>Payment Records</p>
-                <h2 id="totalPaymentRecords">0</h2>
-                <div class="summary-note">Your payment history</div>
+                <p>Waiting</p>
+                <h2 id="waitingHoldsCount">0</h2>
+            </article>
+
+            <article class="summary-card">
+                <p>Ready for Collection</p>
+                <h2 id="readyHoldsCount">0</h2>
+            </article>
+
+            <article class="summary-card">
+                <p>Completed / Closed</p>
+                <h2 id="closedHoldsCount">0</h2>
             </article>
 
         </section>
 
-        <section class="info-card">
-            <h3>About your payment history</h3>
-            <p>
-                This page displays payment attempts recorded against your fines.
-                A successful payment means the payment was recorded successfully
-                by ReadWell. If you notice an incorrect record, please contact
-                your librarian.
-            </p>
-        </section>
-
-        <!-- Payment History Table -->
         <section class="section-card">
 
             <div class="section-header">
-                <h2>Payment History</h2>
-                <p>View your payment date, method, amount, and status.</p>
+                <div>
+                    <h2>Current Reservations</h2>
+                    <p>Reservations that are waiting or ready for collection.</p>
+                </div>
             </div>
 
             <div class="filters">
                 <input
                     type="search"
-                    id="paymentSearch"
+                    id="activeSearch"
                     placeholder="Search by book title..."
-                    aria-label="Search payments by book title"
+                    aria-label="Search current reservations"
                 >
 
-                <select id="paymentStatusFilter" aria-label="Filter payments by status">
-                    <option value="ALL">All Payments</option>
-                    <option value="SUCCESSFUL">Successful</option>
-                    <option value="FAILED">Failed</option>
+                <select id="activeStatusFilter" aria-label="Filter current reservations">
+                    <option value="ALL">All Current Reservations</option>
+                    <option value="WAITING">Waiting</option>
+                    <option value="READY">Ready for Collection</option>
                 </select>
 
-                <button type="button" class="btn" id="resetPaymentFilters">
-                    Reset Filters
+                <button type="button" class="btn" id="resetActiveFilters">
+                    Reset
                 </button>
             </div>
 
@@ -573,27 +519,83 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Payment ID</th>
                             <th>Book Title</th>
-                            <th>Payment Date</th>
-                            <th>Amount Paid</th>
-                            <th>Method</th>
+                            <th>Author</th>
+                            <th>Reservation Date</th>
                             <th>Status</th>
+                            <th>Collection Deadline</th>
                         </tr>
                     </thead>
 
-                    <tbody id="paymentsTableBody">
+                    <tbody id="activeHoldsBody">
                         <tr>
-                            <td colspan="6" class="empty-message">
-                                Loading payment history...
+                            <td colspan="5" class="empty-message">
+                                Loading reservations...
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="table-footer" id="paymentRecordCount">
-                0 payment records
+            <div class="table-footer" id="activeRecordCount">
+                0 reservations
+            </div>
+
+        </section>
+
+        <section class="section-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Reservation History</h2>
+                    <p>Your fulfilled, cancelled, and expired reservations.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="historySearch"
+                    placeholder="Search reservation history..."
+                    aria-label="Search reservation history"
+                >
+
+                <select id="historyStatusFilter" aria-label="Filter reservation history">
+                    <option value="ALL">All History</option>
+                    <option value="FULFILLED">Fulfilled</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="EXPIRED">Expired</option>
+                </select>
+
+                <button type="button" class="btn" id="resetHistoryFilters">
+                    Reset
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Reservation Date</th>
+                            <th>Status</th>
+                            <th>Collection Deadline</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyHoldsBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading reservation history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer" id="historyRecordCount">
+                0 reservations
             </div>
 
         </section>
@@ -605,7 +607,7 @@
         <p>Discover more. Read more.</p>
     </footer>
 
-    <script src="/my-payments.js"></script>
+    <script src="../js/my-holds.js"></script>
 
 </body>
 </html>
